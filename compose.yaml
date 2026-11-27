@@ -6,7 +6,9 @@ services:
       DATABASE_URL: sqlite:////data/incidents.db
       JWT_SECRET: ${JWT_SECRET:-change-this-before-public-deploy}
       API_KEY: ${API_KEY:-demo-service-key}
-      DEMO_MODE: "true"
+      DEMO_MODE: ${DEMO_MODE:-true}
+      OPERATOR_USERNAME: ${OPERATOR_USERNAME:-operator}
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:-incident-demo}
     volumes: ["incident_data:/data"]
     restart: unless-stopped
     healthcheck:
