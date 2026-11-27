@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: p80-incident-response
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////tmp/incidents.db
+      - key: DEMO_MODE
+        value: "false"
+      - key: OPERATOR_USERNAME
+        value: operator
+      - key: JWT_SECRET
+        generateValue: true
+      - key: API_KEY
+        generateValue: true
+      - key: OPERATOR_PASSWORD
+        generateValue: true
