@@ -6,10 +6,8 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from app.config import settings
 
 bearer = HTTPBearer(auto_error=False)
-DEMO_USERS = {"operator": "incident-demo"}
-
 def login(username: str, password: str) -> str:
-    if DEMO_USERS.get(username) != password:
+    if username != settings.operator_username or password != settings.operator_password:
         raise HTTPException(status_code=401, detail="Invalid username or password")
     return jwt.encode({"sub": username, "role": "operator", "exp": datetime.now(timezone.utc) + timedelta(hours=8)}, settings.jwt_secret, algorithm="HS256")
 
