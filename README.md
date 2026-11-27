@@ -16,6 +16,10 @@ Open <http://localhost:8000> for the dashboard and <http://localhost:8000/docs> 
 
 Local demo defaults are `operator` / `incident-demo` and `demo-service-key`. On a hosted deployment, configure `JWT_SECRET`, `API_KEY`, `OPERATOR_USERNAME`, and `OPERATOR_PASSWORD` as host environment secrets, and set `DEMO_MODE=false`; then enter the configured operator credentials and metric API key in the dashboard. The service refuses to start in production mode with demo secrets.
 
+## Deploy to Render
+
+The repository includes `render.yaml` for a free Render Blueprint deployment. In Render, create a new Blueprint from this GitHub repository and deploy the `p80-incident-response` web service. Render generates the JWT secret, metric API key, and operator password. Copy those values from the service Environment page into the dashboard fields when using the hosted instance. The free service sleeps after idle time and its SQLite data is temporary; it can be reset on restart or deploy. Use a managed PostgreSQL database for data retention.
+
 ## Demonstration flow
 
 1. Start Compose and open the dashboard.
