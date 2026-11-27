@@ -12,9 +12,9 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open <http://localhost:8000> for the dashboard and <http://localhost:8000/docs> for interactive API documentation. SQLite is persisted in the `incident_data` Docker volume. For a platform that deploys directly from GitHub, choose **Deploy from GitHub → Dockerfile** (Render, Fly.io, Railway, or similar), set `DATABASE_URL`, `JWT_SECRET`, `API_KEY`, and `DEMO_MODE`; mount persistent disk storage if using SQLite. For production or multiple replicas, use managed PostgreSQL and a durable queue.
+Open <http://localhost:8000> for the dashboard and <http://localhost:8000/docs> for interactive API documentation. SQLite is persisted in the `incident_data` Docker volume. For a platform that deploys directly from GitHub, choose **Deploy from GitHub → Dockerfile** (Render, Fly.io, Railway, or similar), set `DATABASE_URL`, `JWT_SECRET`, `API_KEY`, `OPERATOR_USERNAME`, `OPERATOR_PASSWORD`, and `DEMO_MODE=false`; mount persistent disk storage if using SQLite. For production or multiple replicas, use managed PostgreSQL and a durable queue.
 
-Demo operator credentials: `operator` / `incident-demo`. Metric service key: `demo-service-key`. These defaults are for local demos only; replace them before publishing a live service. Set `DEMO_MODE=false` when connecting a real recovery adapter.
+Local demo defaults are `operator` / `incident-demo` and `demo-service-key`. On a hosted deployment, configure `JWT_SECRET`, `API_KEY`, `OPERATOR_USERNAME`, and `OPERATOR_PASSWORD` as host environment secrets, and set `DEMO_MODE=false`; then enter the configured operator credentials and metric API key in the dashboard. The service refuses to start in production mode with demo secrets.
 
 ## Demonstration flow
 
