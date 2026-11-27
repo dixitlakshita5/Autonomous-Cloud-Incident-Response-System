@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: sqlite:////data/incidents.db
+      JWT_SECRET: ${JWT_SECRET:-change-this-before-public-deploy}
+      API_KEY: ${API_KEY:-demo-service-key}
+      DEMO_MODE: "true"
+    volumes: ["incident_data:/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+volumes:
+  incident_data:
